@@ -1,20 +1,18 @@
 ---
 import About from "@components/About/About.astro";
 import Footer from "@components/Footer/Footer.astro";
-import Header from "@components/Header/Header.astro";
-import Home from "@components/Home/Home.astro";
+import CornerNav from "@components/Header/CornerNav.astro";
+import HeroProse from "@components/Home/HeroProse.astro";
 import Proyects from "@components/Proyects/Proyects.astro";
 import Skills from "@components/Skills/Skills.astro";
 import Layout from "@layouts/Layout.astro";
-
 ---
 
-<Layout title="José J. Labada | Frontend Engineer">
-  <Header />
-  <Home />
+<Layout title="José J. Labrada | Frontend Engineer">
+  <CornerNav />
+  <HeroProse />
   <About />
   <Skills />
-  <!-- <Work /> -->
   <Proyects />
   <Footer />
 </Layout>
