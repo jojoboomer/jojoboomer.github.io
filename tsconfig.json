@@ -4,6 +4,7 @@
     "baseUrl": ".",
     "paths": {
       "@components/*": ["src/components/*"],
+      "@sections/*": ["src/sections/*"],
       "@icons/*": ["src/icons/*"],
       "@types/*": ["src/@types/*"],
       "@pages/*": ["src/components/*"],
