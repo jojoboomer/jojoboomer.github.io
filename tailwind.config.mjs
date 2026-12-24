@@ -29,6 +29,11 @@ export default {
         // azul oscuro clásico (#0A1828), turquesa (#178582), dorado (#BFA181)
         //humo blanco (#F0F0F0), rojo brillante (#E7473C)
       },
+      fontFamily: {
+        editorial: ['"EB Garamond"', "Georgia", "serif"],
+        sans: ["Poppins", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+      },
       fontSize: {
         52: "52px",
         24: "24px",
