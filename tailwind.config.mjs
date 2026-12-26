@@ -5,45 +5,75 @@ export default {
   theme: {
     extend: {
       colors: {
-        //Aux
-        black: "#000000",
-        gray: "#434343",
-        gray: "#494D58",
-        //social colors
-        linkedin: "#0073B2",
-        github: "#000000",
-        email: "#D75448",
-        x: "#000000",
-        //Background
-        darkmode: "#0D1717",
-        lightmode: "#F0F0F0",
-        glass: "rgba(255, 255, 255, 0.15)",
-        //Brands
-        primary: "#E7473C",
-        "primary-100": "#FF938B",
-        "primary-300": "#FC6D63",
-        "primary-500": "#E7473C",
-        "primary-700": "#BB251A",
-        "primary-900": "#890F06",
-        "azul-oxford": "hsla(221, 51%, 16%, 1)",
-        // azul oscuro clásico (#0A1828), turquesa (#178582), dorado (#BFA181)
-        //humo blanco (#F0F0F0), rojo brillante (#E7473C)
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        muted: "hsl(var(--muted))",
-        "muted-foreground": "hsl(var(--muted-foreground))",
-        accent: "hsl(var(--accent))",
-        "accent-foreground": "hsl(var(--accent-foreground))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
+        background: "var(--background)",
+        foreground: "var(--foreground)",
+        card: {
+          DEFAULT: "var(--card)",
+          foreground: "var(--card-foreground)",
+        },
+        popover: {
+          DEFAULT: "var(--popover)",
+          foreground: "var(--popover-foreground)",
+        },
+        primary: {
+          DEFAULT: "var(--primary)",
+          foreground: "var(--primary-foreground)",
+        },
+        secondary: {
+          DEFAULT: "var(--secondary)",
+          foreground: "var(--secondary-foreground)",
+        },
+        muted: {
+          DEFAULT: "var(--muted)",
+          foreground: "var(--muted-foreground)",
+        },
+        accent: {
+          DEFAULT: "var(--accent)",
+          foreground: "var(--accent-foreground)",
+        },
+        destructive: {
+          DEFAULT: "var(--destructive)",
+          foreground: "var(--destructive-foreground)",
+        },
+        border: "var(--border)",
+        input: "var(--input)",
+        ring: "var(--ring)",
+        sidebar: {
+          DEFAULT: "var(--sidebar)",
+          foreground: "var(--sidebar-foreground)",
+          primary: "var(--sidebar-primary)",
+          "primary-foreground": "var(--sidebar-primary-foreground)",
+          accent: "var(--sidebar-accent)",
+          "accent-foreground": "var(--sidebar-accent-foreground)",
+          border: "var(--sidebar-border)",
+          ring: "var(--sidebar-ring)",
+        },
+        chart: {
+          1: "var(--chart-1)",
+          2: "var(--chart-2)",
+          3: "var(--chart-3)",
+          4: "var(--chart-4)",
+          5: "var(--chart-5)",
+        },
       },
       ringOffsetColor: {
-        background: "hsl(var(--background))",
+        background: "var(--background)",
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        editorial: ['"EB Garamond"', "Georgia", "serif"],
-        sans: ["Poppins", "system-ui", "sans-serif"],
-        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        mono: [
+          "var(--font-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace",
+        ],
       },
       fontSize: {
         display: [
@@ -83,7 +113,7 @@ export default {
         text: "0.03em",
       },
       boxShadow: {
-        top: "0px -10px 15px -3px  rgba(0,0,0,0.2)",
+        top: "0px -10px 15px -3px rgba(0,0,0,0.2)",
       },
     },
   },
