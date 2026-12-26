@@ -1,6 +1,4 @@
 ---
-// Edit these three facts in one place if anything changes.
-// `href` turns the value into a link; `external` opens it in a new tab.
 const facts = [
   {
     label: "Degree",
@@ -25,27 +23,29 @@ const facts = [
 
 <section
   id="home"
+  aria-labelledby="hero-title"
   class="relative flex min-h-[100svh] items-start border-b border-black/10 dark:border-white/15"
 >
   <div
-    class="w-full max-w-3xl px-8 pb-24 pt-16 sm:px-12 sm:pt-20 md:px-16 lg:px-24"
+    class="w-full max-w-3xl px-8 pb-24 pt-20 sm:px-12 sm:pt-32 md:px-16 lg:px-24"
   >
     <p
-      class="hero-in font-mono text-[11px] uppercase tracking-[0.2em] text-black/50 dark:text-white/50"
+      class="hero-in font-mono text-label font-medium uppercase tracking-[0.14em] text-black/50 dark:text-white/50"
       style="--d: 0.05s"
     >
       Hi, I&apos;m
     </p>
 
     <h1
-      class="hero-in mt-4 font-sans text-[clamp(2.5rem,6vw,4.5rem)] font-normal leading-[1.05] tracking-[-0.03em] text-black dark:text-white"
+      id="hero-title"
+      class="hero-in mt-4 font-sans text-display font-medium text-black dark:text-white"
       style="--d: 0.12s"
     >
       José Joel Labrada
     </h1>
 
     <p
-      class="hero-in mt-8 max-w-2xl font-sans text-[clamp(1.05rem,1.6vw,1.3rem)] leading-relaxed text-black/65 dark:text-white/65"
+      class="hero-in mt-8 max-w-2xl font-sans text-body-lg text-black/65 dark:text-white/65"
       style="--d: 0.2s"
     >
       Front-end engineer crafting considered, accessible interfaces with Astro,
@@ -59,10 +59,10 @@ const facts = [
       {
         facts.map(({ label, value, note, href, external }) => (
           <div>
-            <dt class="font-mono text-[10px] uppercase tracking-[0.18em] text-black/45 dark:text-white/45">
+            <dt class="font-mono text-label font-medium uppercase tracking-[0.12em] text-black/45 dark:text-white/45">
               {label}
             </dt>
-            <dd class="mt-2 font-sans text-[0.95rem] leading-relaxed text-black/80 dark:text-white/80">
+            <dd class="mt-2 font-sans text-body text-black/80 dark:text-white/80">
               {href ? (
                 <a
                   href={href}
@@ -76,7 +76,7 @@ const facts = [
                 value
               )}
               {note && (
-                <span class="block text-black/45 dark:text-white/45">
+                <span class="mt-1 block font-mono text-caption text-black/45 dark:text-white/45">
                   {note}
                 </span>
               )}
