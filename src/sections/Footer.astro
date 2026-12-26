@@ -1,49 +1,104 @@
 ---
-import ButtonSocial from "@components/ButtonSocial.astro";
-import Github from "@icons/social/Github.astro";
-import Linkedin from "@icons/social/Linkedin.astro";
-import { Mail } from "@lucide/astro";
-import { SITES, SOCIAL } from "../types/utils";
+const year = new Date().getFullYear();
 
+const LINKS = [
+  { label: "GitHub", href: "https://github.com/jojoboomer" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/joellabrada" },
+  { label: "Mail", href: "mailto:jjlabranate@gmail.com" },
+];
+
+const SOURCE = "https://github.com/jojoboomer/jojoboomer.github.io";
 ---
 
 <footer
   id="contact"
-  class="bg-primary dark:bg-transparent flex w-full flex-col-reverse px-4 md:flex-row items-center justify-center gap-8 md:gap-2 border-primary py-4 shadow-top-md tracking-text leading-text"
+  aria-label="Contact"
+  class="border-t border-black/10 dark:border-white/15"
 >
-  <article
-    class="w-full md:w-2/4 h-full flex flex-col items-center justify-center gap-6 text-center"
-  >
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-2">
-      <div class="flex gap-2">
-        <ButtonSocial to={SOCIAL.linkedin}>
-          <Linkedin styles="fill-white " />
-        </ButtonSocial>
-        <ButtonSocial to={SOCIAL.github}>
-          <Github styles="fill-white " />
-        </ButtonSocial>
-      </div>
-      <div>
-        <ButtonSocial to={SOCIAL.email}>
-          <Mail color="white" />
-        </ButtonSocial>
-      </div>
-    </div>
-    <!-- <div><SocialSection customStyles="absolute" /></div> -->
-    <div class="text-sm text-white">
-      <p>Copyright © 2024 - Developed by José Joel Labrada</p>
-      <p>
-        This portfolio has built with Astro + Tailwind <a
-          class="px-1 rounded-sm bg-white dark:bg-transparent text-primary"
-          href={SITES.portfolio.github}
-          target="_blank">Souce code</a
+  <div class="mx-auto w-11/12 py-10 md:w-3/4 md:py-12">
+    <div class="grid gap-8 md:grid-cols-12 md:items-end">
+      <div class="md:col-span-5">
+        <a
+          class="footer-link mt-3 inline-block font-sans text-body text-black/60 dark:text-white/60"
+          href="mailto:jjlabranate@gmail.com"
         >
-      </p>
+          jjlabranate@gmail.com
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-6 md:col-span-7 md:items-end">
+        <nav aria-label="Social links">
+          <ul class="flex flex-wrap gap-x-6 gap-y-3">
+            {
+              LINKS.map(({ label, href }) => (
+                <li>
+                  <a
+                    class="footer-link font-mono text-label font-medium uppercase tracking-[0.1em] text-black/60 dark:text-white/60"
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <p
+          class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-caption text-black/40 dark:text-white/40"
+        >
+          <span>© {year} José Joel Labrada</span>
+          <span aria-hidden="true">·</span>
+          <span>Built with Astro + Tailwind</span>
+          <span aria-hidden="true">·</span>
+          <a
+            class="footer-link"
+            href={SOURCE}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Source code
+          </a>
+        </p>
+      </div>
     </div>
-  </article>
-  <!-- <article class="flex w-2/4 justify-center items-center md:px-8">
-    <div class="flex flex-grow flex-wrap flex-row md:flex-col items-center justify-center gap-1 uppercase">
-      {MENU.map(({name,to}:ROUTE) => <LinkNav word={name} to={to}/>)}
-    </div>
-  </article> -->
+  </div>
 </footer>
+
+<style>
+  .footer-link {
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 0, 0, 0.2);
+    text-underline-offset: 4px;
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+  .footer-link:hover,
+  .footer-link:focus-visible {
+    color: #bb251a;
+    text-decoration-color: currentColor;
+  }
+  :global(.dark) .footer-link {
+    text-decoration-color: rgba(255, 255, 255, 0.25);
+  }
+  :global(.dark) .footer-link:hover,
+  :global(.dark) .footer-link:focus-visible {
+    color: #fc6d63;
+  }
+  .footer-link:focus-visible {
+    outline: 2px solid #bb251a;
+    outline-offset: 3px;
+  }
+  :global(.dark) .footer-link:focus-visible {
+    outline-color: #fc6d63;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-link {
+      transition: none;
+    }
+  }
+</style>
