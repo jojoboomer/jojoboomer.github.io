@@ -333,7 +333,7 @@ const onRootKeydown = (event: KeyboardEvent) => {
           v-for="ring in rings"
           :key="ring.year"
           type="button"
-          class="orbit-year absolute left-1/2 top-1/2 z-20 cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 font-mono text-label font-medium uppercase tracking-[0.08em] text-black/40 dark:text-white/40"
+          class="orbit-year absolute left-1/2 top-1/2 z-20 cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 font-mono text-label font-medium uppercase tracking-[0.08em] text-muted-foreground"
           :class="{
             'is-highlighted': highlightedYear === ring.year,
             'is-active': activeYear === ring.year,
@@ -411,23 +411,23 @@ const onRootKeydown = (event: KeyboardEvent) => {
         <div class="flex items-start justify-between gap-4">
           <div class="min-w-0">
             <p
-              class="font-mono text-caption font-medium tracking-[0.06em] text-black/55 dark:text-white/55"
+              class="font-mono text-caption font-medium tracking-[0.06em] text-muted-foreground"
             >
               {{ selectedEvent.period }}
             </p>
             <h3
-              class="mt-3 font-sans text-title font-medium text-black dark:text-white"
+              class="mt-3 font-sans text-title font-medium text-foreground"
             >
               {{ selectedEvent.role }}
             </h3>
             <p
               v-if="selectedEvent.company || selectedEvent.location"
-              class="mt-2 font-sans text-body text-black/50 dark:text-white/50"
+              class="mt-2 font-sans text-body text-muted-foreground"
             >
               {{ selectedEvent.company }}
               <span
                 v-if="selectedEvent.company && selectedEvent.location"
-                class="mx-1 text-black/25 dark:text-white/25"
+                class="mx-1 text-border"
                 aria-hidden="true"
               >
                 ·
@@ -436,7 +436,7 @@ const onRootKeydown = (event: KeyboardEvent) => {
             </p>
           </div>
           <span
-            class="shrink-0 font-mono text-caption tabular-nums text-black/35 dark:text-white/35"
+            class="shrink-0 font-mono text-caption tabular-nums text-muted-foreground"
           >
             {{ selectedNumber }} / {{ totalLabel }}
           </span>
@@ -444,7 +444,7 @@ const onRootKeydown = (event: KeyboardEvent) => {
 
         <div
           v-if="selectedEvent.description?.length"
-          class="mt-5 space-y-3 font-sans text-body text-black/65 dark:text-white/65"
+          class="mt-5 space-y-3 font-sans text-body text-muted-foreground"
         >
           <p v-for="paragraph in selectedEvent.description" :key="paragraph">
             {{ paragraph }}
@@ -459,7 +459,7 @@ const onRootKeydown = (event: KeyboardEvent) => {
           <li
             v-for="tech in selectedEvent.stack"
             :key="tech"
-            class="font-mono text-label text-black/45 dark:text-white/45"
+            class="font-mono text-label text-muted-foreground"
           >
             {{ tech }}
           </li>
@@ -468,7 +468,7 @@ const onRootKeydown = (event: KeyboardEvent) => {
         <div v-if="total > 1" class="mt-6 flex items-center gap-5">
           <button
             type="button"
-            class="orbit-step font-mono text-label font-medium uppercase tracking-[0.08em] text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white"
+            class="orbit-step font-mono text-label font-medium uppercase tracking-[0.08em] text-muted-foreground hover:text-foreground"
             data-orbit-step="-1"
             @click="step(-1)"
           >
@@ -476,7 +476,7 @@ const onRootKeydown = (event: KeyboardEvent) => {
           </button>
           <button
             type="button"
-            class="orbit-step font-mono text-label font-medium uppercase tracking-[0.08em] text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white"
+            class="orbit-step font-mono text-label font-medium uppercase tracking-[0.08em] text-muted-foreground hover:text-foreground"
             data-orbit-step="1"
             @click="step(1)"
           >
@@ -487,12 +487,12 @@ const onRootKeydown = (event: KeyboardEvent) => {
 
       <div v-else class="orbit-placeholder">
         <span
-          class="block font-mono text-label font-medium uppercase tracking-[0.08em] text-black/40 dark:text-white/40"
+          class="block font-mono text-label font-medium uppercase tracking-[0.08em] text-muted-foreground"
         >
           Select a node
         </span>
         <p
-          class="mt-3 max-w-[19rem] font-sans text-body text-black/55 dark:text-white/55"
+          class="mt-3 max-w-[19rem] font-sans text-body text-muted-foreground"
         >
           Choose a milestone in the orbit to read its details.
         </p>
@@ -503,35 +503,19 @@ const onRootKeydown = (event: KeyboardEvent) => {
 
 <style scoped>
 .orbit-timeline {
-  --orbit-bg: #f0f0f0;
-  --orbit-ring: rgba(0, 0, 0, 0.12);
-  --orbit-ring-highlight: rgba(0, 0, 0, 0.55);
-  --orbit-year-highlight: #000;
-  --orbit-glow: rgba(0, 0, 0, 0.045);
-  --orbit-node-border: rgba(0, 0, 0, 0.15);
-  --orbit-node-fg: rgba(0, 0, 0, 0.58);
-  --orbit-node-border-hover: rgba(0, 0, 0, 0.42);
-  --orbit-node-fg-hover: #000;
-  --orbit-selected-bg: #000;
-  --orbit-selected-fg: #fff;
-  --orbit-selected-halo: rgba(0, 0, 0, 0.08);
-  --orbit-focus: #bb251a;
-}
-
-.dark .orbit-timeline {
-  --orbit-bg: #0d1717;
-  --orbit-ring: rgba(255, 255, 255, 0.16);
-  --orbit-ring-highlight: rgba(255, 255, 255, 0.7);
-  --orbit-year-highlight: #fff;
-  --orbit-glow: rgba(255, 255, 255, 0.06);
-  --orbit-node-border: rgba(255, 255, 255, 0.18);
-  --orbit-node-fg: rgba(255, 255, 255, 0.6);
-  --orbit-node-border-hover: rgba(255, 255, 255, 0.45);
-  --orbit-node-fg-hover: #fff;
-  --orbit-selected-bg: #fff;
-  --orbit-selected-fg: #000;
-  --orbit-selected-halo: rgba(255, 255, 255, 0.1);
-  --orbit-focus: #fc6d63;
+  --orbit-bg: var(--card);
+  --orbit-ring: var(--border);
+  --orbit-ring-highlight: var(--muted-foreground);
+  --orbit-year-highlight: var(--foreground);
+  --orbit-glow: color-mix(in srgb, var(--primary) 8%, transparent);
+  --orbit-node-border: var(--border);
+  --orbit-node-fg: var(--muted-foreground);
+  --orbit-node-border-hover: var(--primary);
+  --orbit-node-fg-hover: var(--foreground);
+  --orbit-selected-bg: var(--primary);
+  --orbit-selected-fg: var(--primary-foreground);
+  --orbit-selected-halo: color-mix(in srgb, var(--primary) 16%, transparent);
+  --orbit-focus: var(--ring);
 }
 
 .orbit-glow {
@@ -589,31 +573,38 @@ const onRootKeydown = (event: KeyboardEvent) => {
   border-radius: 47% 53% 61% 39% / 45% 44% 56% 55%;
   background: radial-gradient(
     circle at 34% 28%,
-    #ffffff 0%,
-    #b9c3c0 31%,
-    #667471 69%,
-    #283532 100%
+    #fff7ed 0%,
+    #f5c78a 32%,
+    #d97706 68%,
+    #7c2d12 100%
   );
   box-shadow:
-    inset -2px -2px 4px rgba(0, 0, 0, 0.24),
-    0 0 14px rgba(187, 37, 26, 0.16);
+    inset -2px -2px 4px rgba(74, 59, 51, 0.3),
+    0 0 14px color-mix(in srgb, var(--primary) 28%, transparent);
   animation: orbit-pulse 3.8s ease-in-out infinite;
 }
 .orbit-hub-core::before {
   position: absolute;
   inset: -0.45rem;
-  border: 1px solid rgba(187, 37, 26, 0.16);
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
   border-radius: 50%;
   content: "";
   animation: orbit-pulse-ring 3.8s ease-out infinite;
 }
 .dark .orbit-hub-core {
+  background: radial-gradient(
+    circle at 34% 28%,
+    #ffedd5 0%,
+    #fdba74 28%,
+    #f97316 68%,
+    #7c2d12 100%
+  );
   box-shadow:
     inset -2px -2px 4px rgba(0, 0, 0, 0.35),
-    0 0 16px rgba(252, 109, 99, 0.18);
+    0 0 16px color-mix(in srgb, var(--primary) 38%, transparent);
 }
 .dark .orbit-hub-core::before {
-  border-color: rgba(252, 109, 99, 0.2);
+  border-color: color-mix(in srgb, var(--primary) 40%, transparent);
 }
 
 .orbit-layer {

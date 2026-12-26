@@ -15,26 +15,23 @@ const {
 <article class="grid gap-x-8 gap-y-3 py-8 last:pb-0 sm:grid-cols-[9.5rem_1fr]">
   <div class="sm:pt-0.5">
     <p
-      class="font-mono text-label font-medium uppercase tracking-[0.1em] text-black/55 dark:text-white/55"
+      class="font-mono text-label font-medium uppercase tracking-[0.1em] text-muted-foreground"
     >
       {period}
     </p>
   </div>
 
   <div class="min-w-0">
-    <h3 class="font-sans text-title font-medium text-black dark:text-white">
+    <h3 class="font-sans text-title font-medium text-foreground">
       {role}
     </h3>
 
     {
       (company || location) && (
-        <p class="mt-1.5 font-mono text-label font-medium uppercase tracking-[0.08em] text-black/45 dark:text-white/45">
+        <p class="mt-1.5 font-mono text-label font-medium uppercase tracking-[0.08em] text-muted-foreground">
           {company}
           {company && location && (
-            <span
-              class="mx-1.5 text-black/25 dark:text-white/25"
-              aria-hidden="true"
-            >
+            <span class="mx-1.5 text-border" aria-hidden="true">
               ·
             </span>
           )}
@@ -45,7 +42,7 @@ const {
 
     {
       description.length > 0 && (
-        <div class="mt-4 max-w-2xl space-y-3 font-sans text-body text-black/65 dark:text-white/65">
+        <div class="mt-4 max-w-2xl space-y-3 font-sans text-body text-muted-foreground">
           {description.map((paragraph) => (
             <p>{paragraph}</p>
           ))}
@@ -57,7 +54,7 @@ const {
       stack.length > 0 && (
         <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
           {stack.map((tech) => (
-            <li class="rounded-md border border-black/10 px-2 py-0.5 font-mono text-label font-medium uppercase tracking-[0.08em] text-black/55 dark:border-white/15 dark:text-white/55">
+            <li class="rounded-md border border-border px-2 py-0.5 font-mono text-label font-medium uppercase tracking-[0.08em] text-muted-foreground">
               {tech}
             </li>
           ))}
