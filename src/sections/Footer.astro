@@ -13,13 +13,13 @@ const SOURCE = "https://github.com/jojoboomer/jojoboomer.github.io";
 <footer
   id="contact"
   aria-label="Contact"
-  class="border-t border-black/10 dark:border-white/15"
+  class="border-t border-border"
 >
   <div class="mx-auto w-11/12 py-10 md:w-3/4 md:py-12">
     <div class="grid gap-8 md:grid-cols-12 md:items-end">
       <div class="md:col-span-5">
         <a
-          class="footer-link mt-3 inline-block font-sans text-body text-black/60 dark:text-white/60"
+          class="footer-link mt-3 inline-block font-sans text-body text-muted-foreground"
           href="mailto:jjlabranate@gmail.com"
         >
           jjlabranate@gmail.com
@@ -33,7 +33,7 @@ const SOURCE = "https://github.com/jojoboomer/jojoboomer.github.io";
               LINKS.map(({ label, href }) => (
                 <li>
                   <a
-                    class="footer-link font-mono text-label font-medium uppercase tracking-[0.1em] text-black/60 dark:text-white/60"
+                    class="footer-link font-mono text-label font-medium uppercase tracking-[0.1em] text-muted-foreground"
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -47,7 +47,7 @@ const SOURCE = "https://github.com/jojoboomer/jojoboomer.github.io";
         </nav>
 
         <p
-          class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-caption text-black/40 dark:text-white/40"
+          class="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-caption text-muted-foreground"
         >
           <span>© {year} José Joel Labrada</span>
           <span aria-hidden="true">·</span>
@@ -70,7 +70,7 @@ const SOURCE = "https://github.com/jojoboomer/jojoboomer.github.io";
 <style>
   .footer-link {
     text-decoration: underline;
-    text-decoration-color: rgba(0, 0, 0, 0.2);
+    text-decoration-color: var(--border);
     text-underline-offset: 4px;
     transition:
       color 0.2s ease,
@@ -78,22 +78,12 @@ const SOURCE = "https://github.com/jojoboomer/jojoboomer.github.io";
   }
   .footer-link:hover,
   .footer-link:focus-visible {
-    color: #bb251a;
+    color: var(--primary);
     text-decoration-color: currentColor;
   }
-  :global(.dark) .footer-link {
-    text-decoration-color: rgba(255, 255, 255, 0.25);
-  }
-  :global(.dark) .footer-link:hover,
-  :global(.dark) .footer-link:focus-visible {
-    color: #fc6d63;
-  }
   .footer-link:focus-visible {
-    outline: 2px solid #bb251a;
+    outline: 2px solid var(--ring);
     outline-offset: 3px;
-  }
-  :global(.dark) .footer-link:focus-visible {
-    outline-color: #fc6d63;
   }
 
   @media (prefers-reduced-motion: reduce) {
