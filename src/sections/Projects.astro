@@ -1,0 +1,46 @@
+---
+import ProjectCard from "@components/Projects/ProjectCard.astro";
+import SectionHeader from "@components/SectionHeader.astro";
+
+export interface Project {
+  title: string;
+  description: string;
+  time: string;
+  image: string;
+  github: string;
+  site: string;
+  stack?: string[];
+}
+
+export const PROJECTS: Project[] = [
+  {
+    title: "Frontend Challenges",
+    description:
+      "A growing collection of frontend solutions and challenges, built across different technologies and frameworks.",
+    time: "2025",
+    image: "/preview_fronted.png",
+    github: "https://github.com/jojoboomer/frontend-projects",
+    site: "https://frontend-projects-self.vercel.app",
+  },
+  {
+    title: "Typing Speed Test",
+    description:
+      "A responsive typing test with timed, relaxed, and passage modes, built for the Frontend Mentor challenge.",
+    time: "2025",
+    image: "/preview_typing.png",
+    github: "https://github.com/jojoboomer/typing-speed-test-vue",
+    site: "https://quicktype-six.vercel.app/",
+    stack: ["Vue 3", "Pinia", "Tailwind CSS", "TypeScript"],
+  },
+];
+---
+
+<section id="projects" aria-labelledby="projects-title">
+  <div class="mx-auto w-11/12 py-24 md:w-3/4">
+    <SectionHeader id="projects-title" index="02" title="Projects" />
+
+    <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-10 lg:grid-cols-2">
+      {PROJECTS.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </div>
+</section>
