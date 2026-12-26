@@ -1,26 +1,106 @@
 ---
-import Container from "@layouts/Container.astro";
+import SectionHeader from "@components/SectionHeader.astro";
 
-import Title from "@components/Title.astro";
-import { MASTERING } from "../types/utils";
-
+const skillColumns = [
+  {
+    label: "Front-end skills",
+    skills: ["Astro", "React", "Tailwind"],
+  },
+  {
+    label: "Full-stack skills",
+    skills: ["React", "Express.js", "MongoDB"],
+  },
+  {
+    label: "Additional skills",
+    skills: ["React Native", "jQuery", "PHP", "Vue", "Strapi (CMS)"],
+  },
+];
 ---
 
-<Container styles="" id="about">
-  
-  <article>
-    <Title>Who am I?</Title>
-    <p class="leading-tight tracking-text">
-      I'm Jose Joel Labrada, a front-end developer specializing in crafting 
-      immersive digital experiences. <span class="dark:text-primary dark:font-normal font-bold">With 3+ years of hands-on expertise</span> across
-       both back-end architecture and front-end innovation (my current passion)
-    </p><br />
-    <p class="leading-tight tracking-text"></p>
-    Throughout my training, I have gained the ability to turn ideas into efficient
-    and functional solutions. I enjoy working directly with clients to achieve feedback
-    that leads to a unique application. I am constantly seeking to expand my knowledge
-    in the web development field <span class="dark:text-primary dark:font-normal font-bold">(currently mastering {MASTERING})</span>, continuously learning 
-    and connecting with professionals
-    in the industry to collaborate and keep improving.
-  </article>
-</Container>
+<section id="about" aria-labelledby="about-title">
+  <div class="mx-auto w-11/12 py-24 md:w-3/4">
+    <SectionHeader id="about-title" index="03" title="Who am I?" />
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
+      <div
+        class="about-prose max-w-prose space-y-5 font-sans text-body text-black/70 dark:text-white/70 lg:col-span-5"
+      >
+        <p>
+          I’m José Joel Labrada, a front-end developer focused on immersive,
+          thoughtful digital experiences. My work spans back-end architecture
+          and front-end development, with a particular interest in crafting
+          clear, useful interfaces.
+        </p>
+        <p>
+          Working directly with clients has taught me to turn ideas into
+          efficient solutions and refine them through feedback. I’m currently
+          deepening my knowledge of React Native and always looking for ways to
+          learn, connect, and collaborate with others in the web community.
+        </p>
+      </div>
+
+      <div
+        class="skill-columns grid grid-cols-3 gap-3 pt-1 sm:gap-6 lg:col-span-7"
+      >
+        {
+          skillColumns.map(({ label, skills }) => (
+            <ul
+              class="skill-list space-y-3 border-t border-black/10 pt-4 dark:border-white/15 sm:space-y-4 sm:pt-5"
+              aria-label={label}
+            >
+              {skills.map((skill) => (
+                <li class="skill-entry font-sans text-body leading-snug tracking-[-0.01em] text-black/65 dark:text-white/65">
+                  <span>{skill}</span>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skill-entry {
+    position: relative;
+    padding-left: 0.75rem;
+    transition:
+      color 0.2s ease,
+      transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .skill-entry::before {
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 3px;
+    height: 1px;
+    background: #bb251a;
+    content: "";
+    opacity: 0.5;
+    transition:
+      width 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.2s ease;
+  }
+  .skill-entry:hover {
+    color: #bb251a;
+    transform: translateX(2px);
+  }
+  .skill-entry:hover::before {
+    width: 7px;
+    opacity: 1;
+  }
+  :global(.dark) .skill-entry::before {
+    background: #fc6d63;
+  }
+  :global(.dark) .skill-entry:hover {
+    color: #fc6d63;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skill-entry,
+    .skill-entry::before {
+      transition: none;
+    }
+  }
+</style>
