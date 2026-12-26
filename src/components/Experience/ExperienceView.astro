@@ -1,0 +1,71 @@
+---
+import { List, Orbit } from "@lucide/astro";
+
+export type ExperienceView = "list" | "orbit";
+
+interface Props {
+  initialView: ExperienceView;
+}
+
+const { initialView } = Astro.props;
+const isOrbit = initialView === "orbit";
+---
+
+<button
+  type="button"
+  class="group rounded-full inline-flex h-9 aspect-square items-center justify-center gap-2 border border-input bg-transparent px-3 text-sm font-medium text-foreground ring-offset-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-transparent data-[state=on]:text-foreground data-[state=on]:hover:bg-muted"
+  data-state={isOrbit ? "on" : "off"}
+  data-view={initialView}
+  aria-label={`Switch to ${isOrbit ? "list" : "orbit"} view`}
+  aria-controls="experience-view-panels"
+  data-experience-view-control
+  title={`Current view: ${initialView}`}
+>
+  <span class="relative grid size-4 shrink-0 place-items-center">
+    <List
+      size={16}
+      stroke-width={2}
+      class="view-icon absolute scale-100 opacity-100 transition-all group-data-[state=on]:scale-0 group-data-[state=on]:opacity-0 motion-reduce:transition-none"
+      aria-hidden="true"
+    />
+    <Orbit
+      size={16}
+      stroke-width={2}
+      class="view-icon absolute scale-0 opacity-0 transition-all group-data-[state=on]:scale-100 group-data-[state=on]:opacity-100 motion-reduce:transition-none"
+      aria-hidden="true"
+    />
+  </span>
+</button>
+
+<script>
+  const root = document.querySelector<HTMLElement>(
+    "[data-experience-view-root]",
+  );
+  const button = root?.querySelector<HTMLButtonElement>(
+    "[data-experience-view-control]",
+  );
+
+  if (root && button) {
+    const label = button.querySelector<HTMLElement>("[data-view-label]");
+
+    button.addEventListener("click", () => {
+      const nextView = button.dataset.view === "orbit" ? "list" : "orbit";
+      const isOrbit = nextView === "orbit";
+
+      button.dataset.view = nextView;
+      button.dataset.state = isOrbit ? "on" : "off";
+      button.setAttribute(
+        "aria-label",
+        `Switch to ${isOrbit ? "list" : "orbit"} view`,
+      );
+      button.title = `Current view: ${nextView}`;
+      if (label) label.textContent = nextView;
+
+      root.dispatchEvent(
+        new CustomEvent("experience-view-request", {
+          detail: { view: nextView },
+        }),
+      );
+    });
+  }
+</script>
