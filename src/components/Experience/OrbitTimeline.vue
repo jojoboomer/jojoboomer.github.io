@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Briefcase, GraduationCap, Laptop } from "lucide-vue-next";
+import type { Component } from "vue";
 import {
   computed,
   nextTick,
@@ -8,8 +10,6 @@ import {
   useId,
   watch,
 } from "vue";
-import type { Component } from "vue";
-import { Briefcase, GraduationCap, Laptop } from "lucide-vue-next";
 import type { ExperienceEntry, ExperienceIcon } from "../../types/experience";
 import {
   buildOrbitLayout,
@@ -287,13 +287,13 @@ const onRootKeydown = (event: KeyboardEvent) => {
 <template>
   <div
     ref="rootEl"
-    class="orbit-timeline grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,min(440px,45%))] lg:gap-10"
+    class="orbit-timeline grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,min(440px,45%))] lg:gap-10 pt-4"
     role="group"
     aria-label="Experience orbit timeline"
     @keydown="onRootKeydown"
   >
     <div
-      class="orbit-stage relative mx-auto aspect-square w-full max-w-[440px] select-none lg:order-2"
+      class="orbit-stage relative mx-auto aspect-square w-full max-w-[440px] select-none lg:order-1"
       :data-running="String(isRunning)"
     >
       <div
@@ -404,7 +404,7 @@ const onRootKeydown = (event: KeyboardEvent) => {
     <div
       :id="detailId"
       ref="detailEl"
-      class="orbit-detail w-full lg:order-1 lg:pt-6"
+      class="orbit-detail w-full lg:order-2 lg:pt-6"
       aria-live="polite"
     >
       <article v-if="selectedEvent" class="orbit-description">
