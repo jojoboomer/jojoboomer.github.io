@@ -24,13 +24,13 @@ const facts = [
 <section
   id="home"
   aria-labelledby="hero-title"
-  class="relative flex min-h-[100svh] items-start border-b border-black/10 dark:border-white/15"
+  class="relative flex min-h-[100svh] items-start border-b border-border"
 >
   <div
     class="w-full max-w-3xl px-8 pb-24 pt-20 sm:px-12 sm:pt-32 md:px-16 lg:px-24"
   >
     <p
-      class="hero-in font-mono text-label font-medium uppercase tracking-[0.14em] text-black/50 dark:text-white/50"
+      class="hero-in font-mono text-label font-medium uppercase tracking-[0.14em] text-muted-foreground"
       style="--d: 0.05s"
     >
       Hi, I&apos;m
@@ -38,14 +38,14 @@ const facts = [
 
     <h1
       id="hero-title"
-      class="hero-in mt-4 font-sans text-display font-medium text-black dark:text-white"
+      class="hero-in mt-4 font-sans text-display font-medium text-foreground"
       style="--d: 0.12s"
     >
       José Joel Labrada
     </h1>
 
     <p
-      class="hero-in mt-8 max-w-2xl font-sans text-body-lg text-black/65 dark:text-white/65"
+      class="hero-in mt-8 max-w-2xl font-sans text-body-lg text-muted-foreground"
       style="--d: 0.2s"
     >
       Front-end engineer crafting considered, accessible interfaces with Astro,
@@ -53,16 +53,16 @@ const facts = [
     </p>
 
     <dl
-      class="hero-in mt-14 grid max-w-2xl gap-x-8 gap-y-7 border-t border-black/10 pt-8 dark:border-white/15 sm:grid-cols-3"
+      class="hero-in mt-14 grid max-w-2xl gap-x-8 gap-y-7 border-t border-border pt-8 sm:grid-cols-3"
       style="--d: 0.28s"
     >
       {
         facts.map(({ label, value, note, href, external }) => (
           <div>
-            <dt class="font-mono text-label font-medium uppercase tracking-[0.12em] text-black/45 dark:text-white/45">
+            <dt class="font-mono text-label font-medium uppercase tracking-[0.12em] text-muted-foreground">
               {label}
             </dt>
-            <dd class="mt-2 font-sans text-body text-black/80 dark:text-white/80">
+            <dd class="mt-2 font-sans text-body text-foreground">
               {href ? (
                 <a
                   href={href}
@@ -76,7 +76,7 @@ const facts = [
                 value
               )}
               {note && (
-                <span class="mt-1 block font-mono text-caption text-black/45 dark:text-white/45">
+                <span class="mt-1 block font-mono text-caption text-muted-foreground">
                   {note}
                 </span>
               )}
@@ -123,11 +123,7 @@ const facts = [
   }
   .hero-fact-link:hover,
   .hero-fact-link:focus-visible {
-    color: #bb251a;
-  }
-  :global(.dark) .hero-fact-link:hover,
-  :global(.dark) .hero-fact-link:focus-visible {
-    color: #fc6d63;
+    color: var(--primary);
   }
   .hero-fact-link:hover::after,
   .hero-fact-link:focus-visible::after {
