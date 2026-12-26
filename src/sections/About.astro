@@ -23,7 +23,7 @@ const skillColumns = [
 
     <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
       <div
-        class="about-prose max-w-prose space-y-5 font-sans text-body text-black/70 dark:text-white/70 lg:col-span-5"
+        class="about-prose max-w-prose space-y-5 font-sans text-body text-muted-foreground lg:col-span-5"
       >
         <p>
           I’m José Joel Labrada, a front-end developer focused on immersive,
@@ -45,11 +45,11 @@ const skillColumns = [
         {
           skillColumns.map(({ label, skills }) => (
             <ul
-              class="skill-list space-y-3 border-t border-black/10 pt-4 dark:border-white/15 sm:space-y-4 sm:pt-5"
+              class="skill-list space-y-3 border-t border-border pt-4 sm:space-y-4 sm:pt-5"
               aria-label={label}
             >
               {skills.map((skill) => (
-                <li class="skill-entry font-sans text-body leading-snug tracking-[-0.01em] text-black/65 dark:text-white/65">
+                <li class="skill-entry font-sans text-body leading-snug tracking-[-0.01em] text-muted-foreground">
                   <span>{skill}</span>
                 </li>
               ))}
@@ -75,7 +75,7 @@ const skillColumns = [
     left: 0;
     width: 3px;
     height: 1px;
-    background: #bb251a;
+    background: var(--primary);
     content: "";
     opacity: 0.5;
     transition:
@@ -83,18 +83,12 @@ const skillColumns = [
       opacity 0.2s ease;
   }
   .skill-entry:hover {
-    color: #bb251a;
+    color: var(--primary);
     transform: translateX(2px);
   }
   .skill-entry:hover::before {
     width: 7px;
     opacity: 1;
-  }
-  :global(.dark) .skill-entry::before {
-    background: #fc6d63;
-  }
-  :global(.dark) .skill-entry:hover {
-    color: #fc6d63;
   }
 
   @media (prefers-reduced-motion: reduce) {
