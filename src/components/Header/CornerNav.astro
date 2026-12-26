@@ -24,14 +24,13 @@ const items: NavItem[] = [
   >
     <a
       href="#home"
-      class="corner-brand grid size-8 place-items-center rounded-full font-mono text-label font-medium uppercase tracking-[0.06em] text-black transition-colors duration-300 dark:text-white"
+      class="corner-brand grid size-8 place-items-center rounded-full font-mono text-label font-medium uppercase tracking-[0.06em] text-foreground transition-colors duration-300"
       aria-label="José Joel Labrada — back to top"
     >
       JL
     </a>
 
-    <span class="mx-1 h-4 w-px bg-black/10 dark:bg-white/15" aria-hidden="true"
-    ></span>
+    <span class="mx-1 h-4 w-px bg-border" aria-hidden="true"></span>
 
     <ul class="flex flex-row items-center">
       {
@@ -40,7 +39,7 @@ const items: NavItem[] = [
             <a
               href={href}
               data-spy={href}
-              class="corner-link flex flex-row items-center px-1.5 py-1.5 font-mono text-label font-medium uppercase tracking-[0.06em] text-black/60 transition-colors duration-300 hover:text-black focus-visible:text-black dark:text-white/60 dark:hover:text-white dark:focus-visible:text-white sm:px-2.5"
+              class="corner-link flex flex-row items-center px-1.5 py-1.5 font-mono text-label font-medium uppercase tracking-[0.06em] text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:text-foreground sm:px-2.5"
             >
               <span>{label}</span>
             </a>
@@ -49,13 +48,12 @@ const items: NavItem[] = [
       }
     </ul>
 
-    <span class="mx-1 h-4 w-px bg-black/10 dark:bg-white/15" aria-hidden="true"
-    ></span>
+    <span class="mx-1 h-4 w-px bg-border" aria-hidden="true"></span>
 
     <button
       id="corner-theme"
       type="button"
-      class="corner-icon-btn relative grid size-8 place-items-center rounded-full text-black/70 transition-colors duration-300 hover:text-black focus-visible:text-black dark:text-white/70 dark:hover:text-white dark:focus-visible:text-white"
+      class="corner-icon-btn relative grid size-8 place-items-center rounded-full text-muted-foreground transition-colors duration-300 hover:text-foreground focus-visible:text-foreground"
       aria-label="Toggle color theme"
     >
       <Sun
@@ -76,19 +74,12 @@ const items: NavItem[] = [
   }
   .corner-brand:hover,
   .corner-brand:focus-visible {
-    color: #bb251a;
+    color: var(--primary);
     transform: scale(1.06);
-  }
-  :global(.dark) .corner-brand:hover,
-  :global(.dark) .corner-brand:focus-visible {
-    color: #fc6d63;
   }
 
   .corner-link[data-active="true"] {
-    color: #bb251a;
-  }
-  :global(.dark) .corner-link[data-active="true"] {
-    color: #fc6d63;
+    color: var(--primary);
   }
 
   .corner-icon-btn {

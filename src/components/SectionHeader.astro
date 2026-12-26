@@ -11,16 +11,15 @@ const { id, index, title } = Astro.props;
 <header class="flex flex-wrap items-center gap-x-6 gap-y-4">
   <div class="flex items-center gap-4">
     <span
-      class="font-mono text-label font-medium uppercase tracking-[0.14em] text-black/45 dark:text-white/45"
+      class="font-mono text-label font-medium uppercase tracking-[0.14em] text-muted-foreground"
       aria-hidden="true"
     >
       {index}
     </span>
-    <span class="h-px w-8 bg-black/15 dark:bg-white/15" aria-hidden="true"
-    ></span>
+    <span class="h-px w-8 bg-border" aria-hidden="true"></span>
     <h2
       id={id}
-      class="font-sans text-section font-medium text-black dark:text-white"
+      class="font-sans text-section font-medium text-foreground"
     >
       {title}
     </h2>
