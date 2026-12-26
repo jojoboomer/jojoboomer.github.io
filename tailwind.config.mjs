@@ -28,6 +28,17 @@ export default {
         "azul-oxford": "hsla(221, 51%, 16%, 1)",
         // azul oscuro clásico (#0A1828), turquesa (#178582), dorado (#BFA181)
         //humo blanco (#F0F0F0), rojo brillante (#E7473C)
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        muted: "hsl(var(--muted))",
+        "muted-foreground": "hsl(var(--muted-foreground))",
+        accent: "hsl(var(--accent))",
+        "accent-foreground": "hsl(var(--accent-foreground))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+      },
+      ringOffsetColor: {
+        background: "hsl(var(--background))",
       },
       fontFamily: {
         editorial: ['"EB Garamond"', "Georgia", "serif"],
@@ -35,8 +46,19 @@ export default {
         mono: ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       fontSize: {
-        52: "52px",
-        24: "24px",
+        display: [
+          "clamp(2.5rem, 5.2vw, 3.5rem)",
+          { lineHeight: "1.1", letterSpacing: "-0.035em" },
+        ],
+        section: [
+          "clamp(2rem, 3.6vw, 2.5rem)",
+          { lineHeight: "1.2", letterSpacing: "-0.03em" },
+        ],
+        title: ["1.5rem", { lineHeight: "1.35", letterSpacing: "-0.02em" }],
+        "body-lg": ["1.125rem", { lineHeight: "1.7" }],
+        body: ["1rem", { lineHeight: "1.75" }],
+        label: ["0.75rem", { lineHeight: "1.5", letterSpacing: "0.08em" }],
+        caption: ["0.75rem", { lineHeight: "1.5" }],
       },
       transitionProperty: {
         translate: "translate",
