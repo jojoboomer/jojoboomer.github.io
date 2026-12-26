@@ -1,0 +1,109 @@
+---
+import ExperienceItem from "@components/Experience/ExperienceItem.astro";
+import ExperienceView from "@components/Experience/ExperienceView.astro";
+import OrbitTimeline from "@components/Experience/OrbitTimeline.vue";
+import SectionHeader from "@components/SectionHeader.astro";
+import type { ExperienceEntry } from "../types/experience";
+
+const initialView = "orbit" as const;
+
+const experience: ExperienceEntry[] = [
+  {
+    role: "Full-stack Developer",
+    location: "US",
+    period: "Jul 2026 - Current",
+    description: [
+      "Full-Stack Developer at Operlinx, building automations and AI-powered workflows. Focused on clean architecture, scalability, and turning complex operational needs into seamless platform features.",
+    ],
+    stack: ["Laravel", "React", "MongoDB", "AWS"],
+    icon: "briefcase",
+  },
+  {
+    role: "Freelance Full-stack Developer",
+    location: "Havana · US",
+    period: "Jan 2025",
+    description: [
+      "Freelance project developed for a real estate agent in the United States. Built with Astro and React for the frontend, and Strapi for the backend. Resend was used for email services, and the project was deployed using Vercel and Railway.",
+    ],
+    stack: ["React", "Strapi"],
+    icon: "laptop",
+  },
+  {
+    role: "Full-stack Developer",
+    company: "Xetid",
+    location: "Havana",
+    period: "Jan 2022 - 2026",
+    description: [
+      "Full-Stack Developer & Project Lead, leading institutional management applications and automated administrative workflows. Delivered reliable software solutions and ongoing support across multiple enterprise clients nationwide."
+    ],
+    stack: ["PHP", "JS/Jquery", "MySQL"],
+    icon: "briefcase",
+  },
+  {
+    role: "Computer Science Engineering",
+    company: "UCI",
+    location: "Havana",
+    period: "Dec 2021",
+    description: ["Graduated with a degree in Computer Science Engineering."],
+    icon: "graduation",
+  },
+];
+---
+
+<section
+  id="experience"
+  aria-labelledby="experience-title"
+  data-view={initialView}
+  data-experience-view-root
+>
+  <div class="mx-auto w-11/12 py-24 md:w-3/4">
+    <SectionHeader
+      id="experience-title"
+      index="01"
+      title="Professional Career"
+    >
+      <ExperienceView initialView={initialView} />
+    </SectionHeader>
+
+    <div id="experience-view-panels" class="mt-10">
+      <div data-experience-panel="list" hidden>
+        <ol
+          class="divide-y divide-black/10 border-t border-black/10 dark:divide-white/15 dark:border-white/15"
+        >
+          {experience.map((item) => <ExperienceItem {...item} />)}
+        </ol>
+      </div>
+
+      <div data-experience-panel="orbit">
+        <OrbitTimeline items={experience} client:load />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>("#experience");
+  if (section) {
+    const panels = Array.from(
+      section.querySelectorAll<HTMLElement>("[data-experience-panel]"),
+    );
+
+    const setView = (view: string) => {
+      if (view !== "list" && view !== "orbit") return;
+
+      section.dataset.view = view;
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.experiencePanel !== view;
+      }
+      section.dispatchEvent(
+        new CustomEvent("experience-view", { detail: { view } }),
+      );
+    };
+
+    section.addEventListener("experience-view-request", (event) => {
+      const requestedView = (event as CustomEvent<{ view?: string }>).detail
+        ?.view;
+      if (requestedView) setView(requestedView);
+    });
+  }
+</script>
